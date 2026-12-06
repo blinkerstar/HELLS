@@ -1,0 +1,22 @@
+[
+  {
+    "id": "HELLS-FN-001",
+    "name": "AIMBOT CUELLO",
+    "description": "Entrada de catálogo para una preferencia de perfil. No realiza acciones dentro del juego."
+  },
+  {
+    "id": "HELLS-FN-002",
+    "name": "AIMBOT PECHO",
+    "description": "Entrada de catálogo para una preferencia de perfil. No realiza acciones dentro del juego."
+  },
+  {
+    "id": "HELLS-FN-003",
+    "name": "AIMBOT DRAG",
+    "description": "Entrada de catálogo para una preferencia de perfil. No realiza acciones dentro del juego."
+  },
+  {
+    "id": "HELLS-FN-004",
+    "name": "AIMBOT CABEZA",
+    "description": "Entrada de catálogo para una preferencia de perfil. No realiza acciones dentro del juego."
+  }
+]

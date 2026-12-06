@@ -1,0 +1,14 @@
+[
+  {
+    "id": "TEX-001",
+    "name": "Textura de muestra 01",
+    "description": "Elemento demostrativo del catálogo. Añade aquí metadatos de recursos legítimos.",
+    "compatibility": "Sin verificar"
+  },
+  {
+    "id": "TEX-002",
+    "name": "Textura de muestra 02",
+    "description": "Elemento demostrativo del catálogo. No se aplica al juego.",
+    "compatibility": "Sin verificar"
+  }
+]
