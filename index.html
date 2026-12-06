@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" data-accent="blood">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HELLS — 3105 Patch Studio</title>
+<meta name="description" content="HELLS: estudio avanzado para generar códigos binarios, crear, editar y extraer patches .3105 desde el navegador. Todo local, sin servidor.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="application-name" content="HELLS">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icons/icon.svg">
+<link rel="stylesheet" href="./css/themes.css">
+<link rel="stylesheet" href="./css/main.css">
+<link rel="stylesheet" href="./css/components.css">
+<link rel="stylesheet" href="./css/responsive.css">
+<script>
+(function () {
+  try {
+    var p = JSON.parse(localStorage.getItem('hells.prefs') || '{}');
+    if (p.theme && p.theme !== 'system') document.documentElement.dataset.theme = p.theme;
+    if (p.accent) document.documentElement.dataset.accent = p.accent;
+    if (p.lang) document.documentElement.lang = p.lang;
+    if (p.motion === 'reduce') document.documentElement.dataset.motion = 'reduce';
+    if (p.density) document.documentElement.dataset.density = p.density;
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#view" data-i18n="common.skip">Saltar al contenido</a>
+
+<div class="bg-fx" aria-hidden="true">
+  <span class="bg-orb bg-orb--1"></span>
+  <span class="bg-orb bg-orb--2"></span>
+  <span class="bg-grid"></span>
+</div>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#/home" aria-label="HELLS">
+      <svg class="brand__mark" viewBox="0 0 44 44" role="img" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="var(--accent)"/>
+            <stop offset="1" stop-color="var(--accent-2)"/>
+          </linearGradient>
+        </defs>
+        <path d="M22 2.6 39 12.2v19.6L22 41.4 5 31.8V12.2Z" fill="none" stroke="url(#brandGrad)" stroke-width="2"/>
+        <path d="M16 14v16M28 14v16M16 22h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+      </svg>
+      <span class="brand__word">HELLS</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Principal">
+      <div class="nav__list" id="navList"></div>
+    </nav>
+
+    <div class="topbar__actions">
+      <div class="lang">
+        <select id="langSelect" class="lang__select" aria-label="Idioma">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+          <option value="pt">PT-BR</option>
+          <option value="vi">VI</option>
+        </select>
+      </div>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Tema" title="Tema">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn btn--ghost btn--sm hidden" id="installBtn" type="button" data-i18n="common.install">Instalar</button>
+      <button class="icon-btn burger" id="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="view" class="view" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <span class="footer__logo">HELLS</span>
+      <p class="muted small" data-i18n="footer.note">Procesamiento 100% local. Nada se sube a un servidor.</p>
+    </div>
+    <div class="footer__links">
+      <a href="#/info" data-i18n="nav.info">Información</a>
+      <a href="#/settings" data-i18n="nav.settings">Ajustes</a>
+      <a href="#/history" data-i18n="nav.history">Historial</a>
+    </div>
+    <p class="muted small footer__ver">HELLS v1.0.0 · 3105PATCH schema 1–9</p>
+  </div>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="Navegación móvil"></nav>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 class="modal__title" id="modalTitle"></h2>
+    <div class="modal__body" id="modalBody"></div>
+    <div class="modal__actions" id="modalActions"></div>
+  </div>
+</div>
+
+<noscript><p class="noscript">HELLS necesita JavaScript activado.</p></noscript>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
